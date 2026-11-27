@@ -367,11 +367,11 @@ const ASPECT  = DATA.aspect || 0.7071;   /* page width / height */
 const sheets = [];
 if (N > 0) sheets.push({ front: 0, back: N > 1 ? 1 : null });
 let si = 2;
-while (si <= N - 2) {
-  if (si + 1 <= N - 2) { sheets.push({ front: si, back: si + 1 }); si += 2; }
-  else { sheets.push({ front: si, back: null }); si += 1; }
+while (si + 1 <= N - 2) { sheets.push({ front: si, back: si + 1 }); si += 2; }
+if (N > 2) {
+  if (si === N - 2) sheets.push({ front: si, back: N - 1 });  /* leftover page + back cover share the last sheet */
+  else sheets.push({ front: null, back: N - 1 });
 }
-if (N > 2) sheets.push({ front: null, back: N - 1 });
 const S = sheets.length;
 
 /* ---------- state ---------- */
